@@ -57,8 +57,8 @@ def evaluate(parts):
     nd=[x["NDCG@10"] for x in detail if x["NDCG@10"] is not None]
     hit=[x["Hit@10"] for x in detail if x["Hit@10"] is not None]
     metrics={"version":VERSION,"k":10,"split_counts":{k:len(v) for k,v in parts.items()},
-       "validation_users":len(detail),"NDCG@10":sum(nd)/len(nd),"NDCG_denominator":len(nd),
-       "HitRate@10":sum(hit)/len(hit),"HitRate_denominator":len(hit),
+       "validation_users":len(detail),"NDCG@10":sum(nd)/len(nd) if nd else None,"NDCG_denominator":len(nd),
+       "HitRate@10":sum(hit)/len(hit) if hit else None,"HitRate_denominator":len(hit),
        "hits":sum(hit),"top10_no_observed_matches":sum(x["observed_recommended"]==0 for x in detail)}
     return metrics,detail
 

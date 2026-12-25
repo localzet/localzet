@@ -9,7 +9,7 @@
 ```bash
 cd education/dgtu/ml-creative-industries/lab07-baseline-cinematch
 python baseline.py run
-python -m unittest discover -s tests -v
+python -m unittest discover -v
 ```
 Для offline-режима: `python baseline.py run --source /path/to/ml-latest-small` (каталог с movies.csv и ratings.csv) либо `--source /path/ml-latest-small.zip`. SHA-1 Git blob данных сверяется с фиксированными хешами ЛР 6. Зависимости: только стандартная библиотека.
 
