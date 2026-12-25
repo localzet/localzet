@@ -17,7 +17,7 @@ class Workflow:
         if code!=200:return code,out
         genre=request.get('genre')
         if genre is not None:
-            if not isinstance(genre,str) or len(genre)>80:return 400,{'status':'error','error':'invalid_genre'}
+            if not isinstance(genre,str) or not genre.strip() or len(genre)>80:return 400,{'status':'error','error':'invalid_genre'}
             genre=K['aliases'].get(genre.strip().lower(),genre.strip())
             if genre not in K['genres']:
                 return 200,{**out,'status':'no_matches','results':[],'reason':'unknown_genre','knowledge_version':K['version']}
