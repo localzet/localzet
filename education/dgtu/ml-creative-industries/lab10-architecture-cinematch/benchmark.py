@@ -70,7 +70,7 @@ def run(args):
         assert len(ids) == len(set(ids)) <= 10
         assert not (set(ids) & seen[user_id])
 
-    rss_peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak_rss = max(rss_after_build or 0, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     elapsed_s = sum(durations) / 1000
     return {
         "benchmark": "synthetic-in-memory-popularity-ranker",
@@ -97,8 +97,8 @@ def run(args):
         "respond_throughput_per_s": round(args.samples / elapsed_s, 2) if elapsed_s else None,
         "rss_kib_before_model": rss_before,
         "rss_kib_after_model": rss_after_build,
-        "peak_rss_kib": rss_peak,
-        "checks": "all responses HTTP-independent status 200; no duplicate or seen recommendations",
+        "peak_rss_kib": peak_rss,
+        "checks": "all responses status 200; no duplicate or seen recommendations",
         "limitations": [
             "synthetic data, not MovieLens",
             "microbenchmark of in-memory ranker, not end-to-end Alpha",

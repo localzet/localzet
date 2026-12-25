@@ -1,0 +1,33 @@
+{
+  "benchmark": "synthetic-in-memory-popularity-ranker",
+  "scope": "Ranker.__init__ and Ranker.respond only; excludes HTTP, SQLite, data loading and filesystem",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count_logical": 5,
+  "cpu_affinity_count": 1,
+  "seed": 42,
+  "movies": 10000,
+  "users": 610,
+  "ratings": 97600,
+  "ratings_per_user": 160,
+  "warmup_requests": 100,
+  "measured_requests": 1000,
+  "ranker_build_ms": 49.988,
+  "respond_latency_ms": {
+    "p50": 1.0722,
+    "p95": 1.237,
+    "p99": 1.3897,
+    "max": 1.8172,
+    "mean": 1.0869
+  },
+  "respond_throughput_per_s": 920.01,
+  "rss_kib_before_model": 115808,
+  "rss_kib_after_model": 123084,
+  "peak_rss_kib": 123084,
+  "checks": "all responses status 200; no duplicate or seen recommendations",
+  "limitations": [
+    "synthetic data, not MovieLens",
+    "microbenchmark of in-memory ranker, not end-to-end Alpha",
+    "results describe this execution container only"
+  ]
+}
