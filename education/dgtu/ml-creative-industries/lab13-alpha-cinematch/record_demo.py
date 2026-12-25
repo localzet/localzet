@@ -23,18 +23,24 @@ def run():
                             code=response.code;out=json.load(response)
                         steps.append({'elapsed_s':round(time.monotonic()-start,3),'mode':'fallback' if fallback else 'normal','path':path,'request':body,'http_status':code,'response':out})
                         return code,out
-                    assert call('/health')[1]['status']=='ready'
+                    assert call('/health')[1]['status']==('degraded' if fallback else 'ready')
                     code,out=call('/recommend',{'user_id':1,'genre':'комедия'})
-                    assert code==200 and out['status']==('fallback' if fallback else 'ok')
-                    assert out['results'][0]['movie_id']==2
-                    assert all(x['movie_id'] not in (1,4) for x in out['results'])
+                    if fallback:
+                        assert code==503 and out['status']=='degraded_unavailable'
+                        assert out['results']==[] and out['error']=='genre_filter_unavailable'
+                        code,out=call('/recommend',{'user_id':1})
+                        assert code==200 and out['status']=='fallback'
+                        assert all(x['movie_id'] not in (1,3,4) for x in out['results'])
+                    else:
+                        assert code==200 and out['status']=='ok'
+                        assert out['results'][0]['movie_id']==2
+                        assert all(x['movie_id'] not in (1,4) for x in out['results'])
                     if not fallback:
                         assert call('/feedback',{'movie_id':2,'action':'select','actor':'viewer_demo'})[1]['status']=='recorded'
                         assert call('/recommend',{'user_id':1,'genre':''})[0]==400
                         assert call('/recommend',{'user_id':1,'genre':'unknown'})[1]['status']=='no_matches'
                         assert call('/feedback',{'movie_id':3,'action':'escalate','actor':'viewer_demo'})[1]['status']=='pending_review'
                     else:
-                        assert all(x['movie_id']!=3 for x in out['results'])
                         assert call('/feedback',{'movie_id':2,'action':'select','actor':'viewer_demo'})[1]['status']=='recorded'
                 finally:
                     proc.terminate();proc.wait(timeout=5)

@@ -10,6 +10,25 @@ def demo_model():
     data=json.loads((ROOT/'demo_data.json').read_text(encoding='utf-8'))
     return Ranker({int(k):v for k,v in data['movies'].items()},data['train'],data['allowed'],'synthetic-alpha-v1')
 
+def recommend(w,request,simulate_failure=False):
+    if not simulate_failure:
+        return w.recommend(request)
+    # A degraded genre component must never silently remove a user constraint.
+    if request.get('genre') is not None:
+        return 503, {
+            'status':'degraded_unavailable',
+            'error':'genre_filter_unavailable',
+            'reason':'requested_constraint_cannot_be_verified',
+            'requested_genre':request['genre'],
+            'results':[],
+            'human_decision_required':True,
+        }
+    code,out=w.recommend({'user_id':request.get('user_id')})
+    if code==200:
+        out.update(status='fallback',underlying_status=out['status'],
+                   reason='genre_component_disabled',genre_filter=None)
+    return code,out
+
 def handler(w,simulate_failure=False):
     class Handler(BaseHTTPRequestHandler):
         def send_json(self,code,out):
@@ -21,7 +40,10 @@ def handler(w,simulate_failure=False):
             self.wfile.write(raw)
         def do_GET(self):
             if self.path=='/health':
-                return self.send_json(200,{'status':'ready','data_version':w.model.data_version,'mode':'fallback' if simulate_failure else 'normal'})
+                return self.send_json(200,{'status':'degraded' if simulate_failure else 'ready',
+                    'data_version':w.model.data_version,
+                    'mode':'fallback' if simulate_failure else 'normal',
+                    'recommendation_constraints':'fail_closed'})
             self.send_json(404,{'status':'error','error':'not_found'})
         def do_POST(self):
             try:
@@ -38,13 +60,7 @@ def handler(w,simulate_failure=False):
                 return self.send_json(400,{'status':'error','error':'invalid_fields'})
             if 'genre' in r and (not isinstance(r['genre'],str) or not r['genre'].strip() or len(r['genre'])>80):
                 return self.send_json(400,{'status':'error','error':'invalid_genre'})
-            if not simulate_failure:
-                return self.send_json(*w.recommend(r))
-            # Bypass only the optional genre normalization/filter; keep rights, history and quarantine.
-            code,out=w.recommend({'user_id':r.get('user_id')})
-            if code==200:
-                out.update(status='fallback',underlying_status=out['status'],reason='genre_component_disabled',requested_genre=r.get('genre'),genre_filter=None)
-            self.send_json(code,out)
+            self.send_json(*recommend(w,r,simulate_failure))
     return Handler
 
 if __name__=='__main__':
