@@ -26,6 +26,11 @@ class FallbackTests(unittest.TestCase):
         self.assertNotIn(3, ids)
         self.assertTrue(set(ids).issubset({2, 5}))
 
+    def test_fallback_still_validates_user_id(self):
+        code, out = recommend(self.w, {'user_id': True, 'genre': 'комедия'}, True)
+        self.assertEqual(code, 400)
+        self.assertEqual(out['error'], 'user_id_must_be_integer')
+
     def test_normal_mode_keeps_genre_filter(self):
         code, out = recommend(self.w, {'user_id': 1, 'genre': 'комедия'}, False)
         self.assertEqual(code, 200)

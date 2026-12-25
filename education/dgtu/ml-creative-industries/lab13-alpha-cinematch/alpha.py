@@ -13,6 +13,10 @@ def demo_model():
 def recommend(w,request,simulate_failure=False):
     if not simulate_failure:
         return w.recommend(request)
+    # Validate the user before deciding whether a degraded request can be served.
+    code,out=w.model.respond({'user_id':request.get('user_id')})
+    if code!=200:
+        return code,out
     # A degraded genre component must never silently remove a user constraint.
     if request.get('genre') is not None:
         return 503, {
