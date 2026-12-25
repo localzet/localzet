@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
-prepared/
-results-local/
 ml-latest-small/
 ml-latest-small.zip
+results/validation_detail.json
+results/validation_metrics.csv
+results/case_studies.csv
+results/environment.json
