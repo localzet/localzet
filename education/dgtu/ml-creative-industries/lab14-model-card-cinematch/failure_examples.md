@@ -20,6 +20,6 @@
 | user_id=1, genre="" | HTTP 400 invalid_genre | Пустая строка запрещена |
 | user_id=true | HTTP 400 user_id_must_be_integer | Строгий тип |
 | user_id=99 | cold_start | Нет персонального профиля |
-| user_id=1, genre=комедия, сервер --simulate-failure | fallback; возможен фильм другого жанра | Фильтр жанра отключён, допуск сохранён |
+| user_id=1, genre=комедия, сервер --simulate-failure | HTTP 503 degraded_unavailable, пустой results | Жанровое ограничение нельзя проверить; выдача fail closed |
 
 Проверка: из каталога ЛР 13 выполнить `python record_demo.py` для основного сценария; дополнительные запросы отправить через curl к `python alpha.py`. Для проверки cold_start, регистра и отрицания использовать POST /recommend с указанными JSON-полями. Не считать ожидаемые ответы наблюдениями до сохранения протокола.
