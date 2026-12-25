@@ -34,4 +34,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(w.recommend({'user_id':1,'genre':'unknown'})[1]['reason'],'unknown_genre')
         self.assertEqual(w.feedback({'movie_id':2,'action':'correct','actor':'admin','proposed_genre':'Drama'})[0],400)
         w.db.close()
+    def test_blank_and_invalid_genres(self):
+        w=fixture()
+        try:
+            for genre in ('', '   ', 42, 'x'*81):
+                with self.subTest(genre=genre):
+                    code,out=w.recommend({'user_id':1,'genre':genre})
+                    self.assertEqual(code,400)
+                    self.assertEqual(out['error'],'invalid_genre')
+            self.assertEqual(w.recommend({'user_id':1})[0],200)
+        finally:
+            w.db.close()
 if __name__=='__main__':unittest.main()
