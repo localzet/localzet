@@ -1,3 +1,40 @@
-# Lab 7 — CineMatch popularity baseline
+# Лабораторная работа № 7 — CineMatch: popularity baseline
 
-See local deliverable archive for full implementation. Baseline: train-only positive rating count, Top-10; NDCG@10 = 0.0878551093, HitRate@10 = 0.3602058319 on validation. Dataset and split from Lab 6.
+ДГТУ · магистратура · МИК21 · «Проект — применение машинного обучения в креативных индустриях».
+
+## Цель
+Создать простой воспроизводимый эталон персонального Top-10 ранжирования фильмов. Это **не** TF-IDF из демонстрационного примера преподавателя: в ЛР 1 для CineMatch закреплён baseline **популярности**, а TF-IDF жанров — *следующая* сравниваемая модель.
+
+## Запуск (Python 3.10+)
+```bash
+cd education/dgtu/ml-creative-industries/lab07-baseline-cinematch
+python baseline.py run
+python -m unittest discover -s tests -v
+```
+Для offline-режима: `python baseline.py run --source /path/to/ml-latest-small` (каталог с movies.csv и ratings.csv) либо `--source /path/ml-latest-small.zip`. SHA-1 Git blob данных сверяется с фиксированными хешами ЛР 6. Зависимости: только стандартная библиотека.
+
+## Настройки и протокол
+* MovieLens Latest Small (версия ЛР 6); split с группами одинакового `timestamp` внутри каждого пользователя, train/validation/test приблизительно 60/20/20.
+* Метки ЛР 6: 0 (<3), 1 (3–3.5), 2 (≥4); неоценённые фильмы — unjudged, **не отрицательная оценка**.
+* Популярность = число положительных оценок (≥4) в **train**, порядок: популярность ↓, `movieId` ↑. Уже оценённые пользователем train-фильмы исключаются. Top-10.
+* NDCG@10: gain=`2^grade-1`, log2-discount, IDCG по validation-оценкам пользователя; HitRate@10: наличие хотя бы одного положительного validation-фильма в Top-10. Неопределённые знаменатели исключаем.
+* Нулевым *наблюдаемым* gain неоценённого фильма нельзя доказывать отрицательное пользовательское отношение.
+* Random seed не используется: алгоритм полностью детерминирован. `test` не применяется для выбора настроек и расчёта метрик на этом этапе.
+
+## Полученные результаты validation
+| Показатель | Значение |
+|---|---:|
+| train / validation / test, рейтинги | 62 070 / 19 067 / 19 699 |
+| Пользователи validation | 610 |
+| NDCG@10 (604 с определённым IDCG) | **0,087855** |
+| HitRate@10 (583 с положительной отложенной оценкой) | **0,360206** |
+| Пользователи с Hit=1 | 210 |
+| Top-10 без наблюдаемых совпадений | 351 |
+
+См. [settings.md](settings.md), [baseline_findings.md](baseline_findings.md) и агрегированный [results/metrics.json](results/metrics.json). Все 610 validation-случаев и подборка 10+10 записываются локально в `results/validation_detail.json`, `results/validation_metrics.csv`, `results/case_studies.csv`.
+
+### Приватность
+Детальные файлы содержат исходные псевдонимные `userId`; они **исключены из публичного Git**. Полные данные передаются преподавателю закрыто, а в репозитории представлены агрегаты и обезличенные 10+10 примеров. Исходный MovieLens CSV не коммитится.
+
+## Связь лабораторных
+ЛР 1–2: постановка CineMatch и метрики Top-10; ЛР 3: **отдельная** Wine Quality задача; ЛР 4: Data Card и контроль утечек; ЛР 5: EDA; ЛР 6: шкала релевантности 0/1/2, версия и split. Следующая гипотеза из ЛР 1 — улучшение NDCG@10 ≥10% через content-based TF-IDF по жанрам и cosine similarity при неизменном validation.
