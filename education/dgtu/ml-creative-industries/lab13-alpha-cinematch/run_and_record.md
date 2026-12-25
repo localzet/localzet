@@ -1,4 +1,4 @@
-# Запуск
+# Запуск и запись Alpha
 
 ```bash
 python record_demo.py
@@ -17,4 +17,4 @@ curl -H 'Content-Type: application/json' -d '{"user_id":1,"genre":"комеди�
 
 ## Фактическая проверка
 
-Фактический HTTP-прогон в текущей аудиторской сессии не выполнен. Ранее опубликованные walkthrough-файлы удалены, поскольку не были получены исполнением процесса. Запусти `python record_demo.py`; при успешных assertions скрипт создаст новые фактические протоколы. См. [статус проверки](results/verification.md).
+25.12.2026 `record_demo.py` выполнен в изолированном локальном зеркале исходников, сверенном по Git blob SHA для Alpha, Workflow и Ranker. Пройдены 10 HTTP assertions в normal/fallback режимах и проверены 3 события SQLite. Синтетический каталог: 5 фильмов, 6 оценок. Это не проверка реального MovieLens data-load path. Подробности и ограничения — в [verification.md](results/verification.md).
