@@ -14,3 +14,8 @@ curl -H 'Content-Type: application/json' -d '{"user_id":1,"genre":"комеди�
 ```
 
 Резерв: `python alpha.py --port 8766 --simulate-failure`. Для MovieLens передать --source и --rights по инструкции ЛР 11.
+
+
+## Фактическая проверка
+
+На 2026-12-25 выполнен синтетический HTTP walkthrough: normal и fallback режимы, 9 HTTP-запросов, 3 события SQLite. Unit-тесты ЛР 11: 2/2 PASS; ЛР 12: 3/3 PASS; ЛР 7 baseline: 5/5 PASS. См. [протокол](results/verification.md), [JSON](results/walkthrough.json) и [текстовый лог](results/walkthrough.txt). Это не MovieLens evaluation и не пользовательское исследование.

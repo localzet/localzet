@@ -21,4 +21,4 @@ python server.py --source /path/to/ml-latest-small --rights rights.json
 curl -H 'Content-Type: application/json' -d '{"user_id":1}' http://127.0.0.1:8765/recommend
 ```
 
-Источник — локальная папка или ZIP MovieLens с фиксированными SHA из ЛР 7. Сервер слушает localhost. Ctrl+C для остановки. Тестовые данные синтетические; не заменяют оценку качества MovieLens. [Контракт](contract.md), [сложные случаи](cases.md). Фактические ответы создаются examples.py; запуск Python в данной среде пока не подтверждён.
+Источник — локальная папка или ZIP MovieLens с фиксированными SHA из ЛР 7. Сервер слушает localhost. Ctrl+C для остановки. Тестовые данные синтетические; не заменяют оценку качества MovieLens. [Контракт](contract.md), [сложные случаи](cases.md). Локальные unit-тесты модуля: 2/2 PASS (Python 3.13.5). Полный запуск с реальным MovieLens source и rights.json отдельно не проверен.
