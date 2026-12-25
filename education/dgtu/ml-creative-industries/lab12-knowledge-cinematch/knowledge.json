@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "source": "MovieLens movies.csv genre taxonomy; local Russian glossary",
+  "aliases": {
+    "комедия": "Comedy",
+    "комедии": "Comedy",
+    "драма": "Drama",
+    "боевик": "Action",
+    "фантастика": "Sci-Fi",
+    "ужасы": "Horror",
+    "триллер": "Thriller",
+    "мультфильм": "Animation"
+  },
+  "genres": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Children",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Film-Noir",
+    "Horror",
+    "IMAX",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "War",
+    "Western"
+  ]
+}
