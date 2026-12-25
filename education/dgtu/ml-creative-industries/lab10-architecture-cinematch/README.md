@@ -11,6 +11,7 @@ CineMatch · МИК21
 - [Матрица выбора](architecture_matrix.md)
 - [Компонентная схема](architecture.md)
 - [Архитектурное решение и инструменты](architecture_decision.md)
+- [Синтетический микробенчмарк Ranker](benchmark.py) · [Результаты](benchmark_results.md)
 
 ## Проверка существующего алгоритма
 Из каталога работы:
