@@ -1,31 +1,39 @@
-# Фактический протокол Alpha
+# Проверка Alpha: статус и воспроизводимый сценарий
 
-Дата: 2026-12-25. Python 3.13.5. Локальный HTTP-сервис на 127.0.0.1, синтетический набор synthetic-alpha-v1 (5 фильмов, 6 train-оценок). Это smoke/integration test, не оценка качества MovieLens и не пользовательское исследование.
+Дата ревизии: 2026-12-25.
 
-## Результат
+## Статус исполнения
 
-| Проверка | HTTP | Фактический результат |
-|---|---:|---|
-| GET /health normal | 200 | ready |
-| POST /recommend user=1, genre=комедия | 200 | ok; movie IDs 2, 3 |
-| POST /feedback select movie=2 | 200 | recorded; event 1 |
-| POST /recommend genre="" | 400 | invalid_genre |
-| POST /recommend genre=unknown | 200 | no_matches |
-| POST /feedback escalate movie=3 | 200 | pending_review; event 2 |
-| GET /health fallback | 200 | ready, mode=fallback |
-| POST /recommend user=1, genre=комедия (fallback) | 200 | fallback; IDs 2, 5 |
-| POST /feedback select movie=2 (fallback) | 200 | recorded; event 3 |
+Фактический HTTP-прогон в текущей рабочей сессии не выполнен. Ранее опубликованные файлы `walkthrough.json`, `walkthrough.txt` и `walkthrough.cast` были подготовлены по ожидаемому поведению кода, а не получены запуском процесса; они удалены, чтобы не представлять расчётные ответы как наблюдения.
 
-SQLite journal: 3 события. Эскалированный фильм 3 отсутствует в fallback-выдаче. Фильм 5 (Drama) появляется, поскольку fallback намеренно снимает жанровое ограничение; это поведение явно маркируется статусом fallback и причиной genre_component_disabled. Права, история и карантин сохраняются.
+Скрипт `record_demo.py` предназначен для реального прогона. Он создаёт временную SQLite, запускает `alpha.py` в normal и fallback режимах, проверяет ответы HTTP и сохраняет фактические `walkthrough.json`, `walkthrough.txt`, `walkthrough.cast` только после успешных assertions.
 
-## Команды и результаты тестов
+## Сценарии, которые проверяет скрипт
 
-- `python -m unittest discover -s lab11-module-cinematch -v`: 2/2 PASS.
-- `python -m unittest discover -s lab12-knowledge-cinematch -v`: 3/3 PASS.
-- `python -m unittest discover -s lab07-cinematch/tests -v`: 5/5 PASS.
-- `python -m py_compile ...`: PASS для baseline, module, workflow, alpha, record_demo.
-- `python lab13-alpha-cinematch/record_demo.py`: PASS; 9 HTTP-запросов, 3 записи SQLite.
+| Режим | Запрос | Ожидаемая проверка |
+|---|---|---|
+| normal | GET /health | ready |
+| normal | POST /recommend user=1, genre=комедия | HTTP 200, рекомендации 2 и 3 |
+| normal | POST /feedback select movie=2 | recorded |
+| normal | POST /recommend genre="" | HTTP 400 invalid_genre |
+| normal | POST /recommend genre=unknown | no_matches |
+| normal | POST /feedback escalate movie=3 | pending_review |
+| fallback | GET /health | ready, mode=fallback |
+| fallback | POST /recommend user=1, genre=комедия | fallback; проверка карантина и снятия genre filter |
+| fallback | POST /feedback select movie=2 | recorded |
 
-Тесты ЛР 11/12 запускались на точных исходниках этих модулей из GitHub main, собранных в изолированном локальном checkout; для baseline использован совместимый API-адаптер между локальным пакетом ЛР 7 и интерфейсом модуля. Поэтому эти результаты подтверждают модульную логику и synthetic Alpha, но не полный запуск с реальным MovieLens ZIP/rights.json.
+Это ожидаемые assertions скрипта, не заявленные результаты исполнения. При запуске скрипт завершится ошибкой, если ответы не совпадут.
 
-Пользовательские сессии ЛР 15 не проводились. Этот протокол не является пользовательским исследованием.
+## Запуск
+
+Из корня репозитория:
+
+```bash
+python education/dgtu/ml-creative-industries/lab13-alpha-cinematch/record_demo.py
+```
+
+После успешного запуска проверить три созданных файла в `lab13-alpha-cinematch/results/`. Набор синтетический: он не заменяет проверку загрузки MovieLens и правового реестра.
+
+## Ограничения
+
+Реальная загрузка MovieLens source + rights registry не проверена. Пользовательские сессии ЛР 15 не проводились. Этот сценарий не является пользовательским исследованием.
