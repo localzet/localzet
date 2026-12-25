@@ -1,0 +1,15 @@
+{
+  "date":"2026-12-25",
+  "python":"3.13.5",
+  "dataset":"synthetic-alpha-v1",
+  "synthetic_catalog":{"movies":5,"train_ratings":6},
+  "tests":{"lab07":"5/5 PASS","lab11":"2/2 PASS","lab12":"3/3 PASS","py_compile":"PASS"},
+  "http_requests":9,
+  "http_statuses":{"200":8,"400":1},
+  "sqlite_feedback_rows":3,
+  "normal_recommendation_ids":[2,3],
+  "fallback_recommendation_ids":[2,5],
+  "escalated_movie_3_excluded_from_fallback":true,
+  "fallback_genre_filter_disabled":true,
+  "notes":"Synthetic integration smoke test only. Not MovieLens quality evaluation and not user research. Full real-data load with rights registry not run."
+}

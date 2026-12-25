@@ -1,0 +1,12 @@
+{"version":2,"width":120,"height":35,"title":"CineMatch Alpha — verified synthetic HTTP run"}
+[0,"o","normal GET /health -> 200 ready\r\n"]
+[2,"o","normal POST /recommend {user_id:1,genre:комедия} -> 200 ok ids=[2,3]\r\n"]
+[4,"o","normal POST /feedback {movie_id:2,action:select} -> 200 recorded event=1\r\n"]
+[6,"o","normal POST /recommend {user_id:1,genre:\"\"} -> 400 invalid_genre\r\n"]
+[8,"o","normal POST /recommend {user_id:1,genre:unknown} -> 200 no_matches\r\n"]
+[10,"o","normal POST /feedback {movie_id:3,action:escalate} -> 200 pending_review event=2\r\n"]
+[12,"o","fallback GET /health -> 200 ready\r\n"]
+[14,"o","fallback POST /recommend {user_id:1,genre:комедия} -> 200 fallback ids=[2,5]\r\n"]
+[16,"o","fallback POST /feedback {movie_id:2,action:select} -> 200 recorded event=3\r\n"]
+[18,"o","SQLite rows=3; movie 3 escalated and excluded from fallback. Fallback intentionally includes Drama movie 5 because genre filter is disabled.\r\n"]
+[20,"o","Tests: Lab07 5/5 PASS; Lab11 2/2 PASS; Lab12 3/3 PASS; py_compile PASS. Python 3.13.5. Synthetic data only; no user sessions.\r\n"]
