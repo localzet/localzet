@@ -1,0 +1,9 @@
+{
+  "dataset_blobs": {
+    "ratings.csv": "51974adb19938bda0e00b2d8c051438fb33893f0",
+    "movies.csv": "2c1b2e74fe24d0fc851aa9745702fcd7777f690a"
+  },
+  "scope": "local_research",
+  "approved": false,
+  "allowed_movie_ids": []
+}

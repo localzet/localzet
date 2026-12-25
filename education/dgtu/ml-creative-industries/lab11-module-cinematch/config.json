@@ -1,0 +1,10 @@
+{
+  "model": "popularity",
+  "model_version": "1.0",
+  "k": 10,
+  "max_body_bytes": 4096,
+  "max_user_id": 2147483647,
+  "positive_rating": 4,
+  "host": "127.0.0.1",
+  "port": 8765
+}
