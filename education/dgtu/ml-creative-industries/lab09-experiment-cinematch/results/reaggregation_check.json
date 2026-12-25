@@ -1,0 +1,20 @@
+{
+  "source": "lab09-experiment-cinematch/results/validation.json",
+  "source_records": 610,
+  "compared_to": "lab09-experiment-cinematch/results/summary.json",
+  "method": "Re-aggregate persisted per-user validation records (b/c nd, hit, obs) by all, n<=10, 11<=n<=30, n>30; arithmetic mean excluding null metric entries.",
+  "result": "EXACT_MATCH",
+  "metrics": [
+    "NDCG@10",
+    "HitRate@10",
+    "miss count",
+    "zero observed matches"
+  ],
+  "segments": [
+    "all",
+    "1–10",
+    "11–30",
+    ">30"
+  ],
+  "limitations": "Does not rerun MovieLens loading, chronological split, model fitting, TF-IDF vectorization or ranking. It validates consistency between saved per-user outputs and summary only."
+}

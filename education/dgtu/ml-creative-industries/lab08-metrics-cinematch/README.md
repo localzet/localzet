@@ -12,4 +12,6 @@ CineMatch · МИК21
 python analyze.py
 ```
 
-[Спецификация](metric_spec.md) · [Ручной расчёт](manual_calculation.md) · [Анализ ошибок](error_taxonomy.md) · [Гипотеза](hypothesis.md)
+[Спецификация](metric_spec.md) · [Ручной расчёт](manual_calculation.md) · [Анализ ошибок](error_taxonomy.md) · [Гипотеза](hypothesis.md) · [Проверка агрегатов](../lab09-experiment-cinematch/results/reaggregation_check.json)
+
+Контрольная агрегация опубликованных 610 validation-записей из ЛР 9 повторно выполнена по сохранённому `validation.json`; все четыре сегмента и обе метрики совпали с `summary.json` до машинной точности. Это проверка целостности опубликованных результатов, не повторный запуск обучающего эксперимента на исходном MovieLens.

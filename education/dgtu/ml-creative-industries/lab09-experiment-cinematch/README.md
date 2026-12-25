@@ -33,4 +33,4 @@ python experiment.py
 - [Решение](decision.md)
 - [Результаты](results/summary.json)
 
-Первичный расчёт выполнен в JavaScript; Python-репликация требует отдельного запуска.
+Контрольная повторная агрегация 610 сохранённых пользовательских записей из `results/validation.json` совпала с `summary.json` для Popularity и TF-IDF по NDCG@10, HitRate@10, числу промахов и выдач без наблюдаемых совпадений, во всех четырёх сегментах. См. [машиночитаемый протокол](results/reaggregation_check.json). Это не повторное обучение/переранжирование и не Python-репликация `experiment.py`.
