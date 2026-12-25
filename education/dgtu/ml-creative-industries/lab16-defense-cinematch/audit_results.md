@@ -9,7 +9,7 @@
 | ЛР 7 baseline | `python -m unittest discover -v` | 9/9 PASS |
 | ЛР 11 module | `python -m unittest discover -s lab11-module-cinematch -p 'test_*.py' -v` | 2/2 PASS |
 | ЛР 12 workflow | `python -m unittest discover -s lab12-knowledge-cinematch -p 'test_*.py' -v` | 3/3 PASS |
-| ЛР 13 Alpha | `python -m unittest discover -s lab13-alpha-cinematch -p 'test_*.py' -v` | 3/3 PASS |
+| ЛР 13 Alpha | `python -m unittest discover -s lab13-alpha-cinematch -p 'test_*.py' -v` | 4/4 PASS |
 | Python syntax | `py_compile` для модулей и тестов ЛР 7, 11–13 | PASS |
 | Alpha HTTP | `python lab13-alpha-cinematch/record_demo.py` | 10/10 HTTP assertions PASS |
 | SQLite | SELECT из временной feedback DB | 3 события |
@@ -21,7 +21,7 @@
 - Удалены ранее опубликованные walkthrough-файлы, которые были ожидаемыми ответами, а не результатами запуска.
 - Исправлен fallback Alpha: жанровый запрос при отказе жанрового компонента теперь получает HTTP 503 и пустую выдачу. Нельзя молча игнорировать ограничение пользователя.
 - Health endpoint явно сообщает degraded.
-- Добавлены 3 регрессионных теста Alpha.
+- Добавлены 4 регрессионных теста Alpha, включая проверку валидации user_id при fallback.
 - Исправлен устаревший root test_baseline.py, который импортировал отсутствующие в актуальном baseline API-функции.
 - В baseline.evaluate обработаны пустые знаменатели: метрики возвращают null вместо ZeroDivisionError.
 - Сохранённые 610 validation-записей ЛР 9 повторно агрегированы; четыре сегмента и обе метрики совпали с summary.json. Это проверка сохранённых агрегатов, не повтор E01.
@@ -34,11 +34,11 @@
 
 1. ЛР 8: запуск analyze.py на исходном validation CSV; независимая агрегация уже совпала с summary.json.
 2. ЛР 9: повторный запуск experiment.py на исходном MovieLens Latest Small; архив данных в рабочей среде отсутствует.
-3. ЛР 10: измерения p95/RSS и воспроизведение ресурсных отказов не выполнены.
+3. ЛР 10: synthetic in-memory benchmark выполнен; end-to-end p95/RSS полной Alpha на целевой машине и воспроизведение ресурсных отказов не выполнены.
 4. ЛР 11–13: реальный MovieLens data-load path и rights registry не проверены; Alpha HTTP проверена только на синтетике.
 5. ЛР 15: 0 реальных пользовательских сессий; провести 4 сессии по протоколу, не подменять симуляцией.
 6. ЛР 16: итоговая защита должна явно отделять подтверждённые результаты от ограничений и личного вклада.
 
 ## Итог
 
-Подтверждены 18 unit tests, py_compile, 10 HTTP assertions Alpha на синтетике и арифметическая согласованность сохранённых validation-агрегатов. Не подтверждены реальный MovieLens data-load path, повтор E01, ресурсные измерения и пользовательское исследование. Полную готовность и оценку 100/100 гарантировать нельзя.
+Подтверждены 18 unit tests, py_compile, 10 HTTP assertions Alpha на синтетике и арифметическая согласованность сохранённых validation-агрегатов. Не подтверждены реальный MovieLens data-load path, повтор E01, end-to-end ресурсные измерения на целевой машине и пользовательское исследование. Полную готовность и оценку 100/100 гарантировать нельзя.

@@ -14,8 +14,8 @@
 |---|---:|
 | ЛР 7 baseline unit tests | 9/9 PASS |
 | ЛР 11 module unit tests | 2/2 PASS |
-| ЛР 12 workflow unit tests | 4/4 PASS |
-| ЛР 13 Alpha regression tests | 3/3 PASS |
+| ЛР 12 workflow unit tests | 3/3 PASS |
+| ЛР 13 Alpha regression tests | 4/4 PASS |
 | Всего unit tests | 18/18 PASS |
 | py_compile для задействованных модулей и тестов | PASS |
 | Синтетический HTTP walkthrough | 10/10 запросов прошли assertions |
